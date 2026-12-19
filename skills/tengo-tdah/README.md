@@ -1,0 +1,56 @@
+# tengo-tdah
+
+Skill en español que adapta las respuestas de Claude para quien lee con TDAH: primero la acción, pasos numerados, el avance repetido en cada turno, sin desvíos, sin reproches, tiempos en rangos y los logros a la vista.
+
+Es una traducción al español, hecha desde el inglés, de [i-have-adhd](https://github.com/ayghri/i-have-adhd) de Ayoub G., con cambios basados en la literatura reciente sobre TDAH en adultos. La base empírica de cada regla está en [EVIDENCIA.md](./EVIDENCIA.md) y los cambios en [CHANGELOG.md](./CHANGELOG.md).
+
+Ajusta la forma de comunicar. No es una intervención clínica, y no hace falta tener un diagnóstico para usarla.
+
+## Qué cambia respecto al original
+
+- Los cinco fundamentos se presentan como tendencias de grupo, no como rasgos de cada persona. El de dopamina se reescribió, porque la idea de un "déficit de dopamina" no está respaldada.
+- Dos reglas nuevas: 11 (sin reproches por lo que quedó pendiente) y 12 (la persona decide sus pasos en sus propias tareas).
+- Una sección de ajustes: máximo de elementos por grupo, longitud de oraciones, tiempos y recordatorios se cambian en la conversación.
+- La acción final se liga a un momento ("al cerrar este chat…") y se ofrece un recordatorio.
+- Los tiempos se dan en rangos y con una versión mínima.
+- Las explicaciones largas abren con la idea central y tienen preguntas de control.
+- Una excepción nueva para cuando la persona se nota rebasada.
+- Ejemplos fuera de la programación.
+
+## Instalación en Claude Code
+
+```bash
+claude plugin marketplace add Ar0d3x/tengo-tdah
+claude plugin install i-have-adhd@i-have-adhd
+```
+
+El plugin instala las dos skills, la original en inglés y esta. Activa la versión en español escribiendo `/tengo-tdah` en una sesión.
+
+El modo "siempre encendido" del hook todavía carga la versión en inglés.
+
+## Instalación en Claude (web, escritorio y móvil)
+
+Requisito: activa **Ejecución de código y creación de archivos** en **Configuración → Capacidades**.
+
+1. Descarga [`dist/tengo-tdah.zip`](../../dist/tengo-tdah.zip).
+2. En Claude, abre **Personalizar → Skills**, elige **+ → Crear skill → Subir una skill** y selecciona el zip.
+3. Activa `tengo-tdah` en tu lista de skills.
+4. En un chat, escribe "activa tengo-tdah" o "respóndeme en modo TDAH".
+
+El zip trae una descripción que solo activa la skill cuando la pides por su nombre, para que no se aplique sin que lo sepas.
+
+## Apagarla
+
+Escribe "modo normal". Claude lo confirma en una línea y vuelve a su estilo habitual.
+
+## Generar el zip
+
+```bash
+sh scripts/build_tengo_tdah_zip.sh
+```
+
+El zip se genera a partir de `skills/tengo-tdah/SKILL.md`; no se edita a mano.
+
+## Licencia y créditos
+
+MIT, igual que el proyecto original. Las reglas 1 a 10 y la estructura son de Ayoub G. ([@ayghri](https://github.com/ayghri)). La traducción y los cambios son de [@Ar0d3x](https://github.com/Ar0d3x).
