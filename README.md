@@ -52,7 +52,7 @@ El texto completo está en [SKILL.md](./skills/tengo-tdah/SKILL.md), con 7 excep
 1. La primera línea es una acción.
 2. Numera el trabajo de varios pasos.
 3. La última línea es una sola acción concreta.
-4. Sin desvíos.
+4. Sin desvíos, una pregunta por turno.
 5. Repite en qué punto van.
 6. Tiempos en rangos, con una versión mínima.
 7. Deja a la vista lo que ya funciona.

@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.4.0] — 2026-12-19
+
+### Cambiado
+
+A partir de la segunda prueba real ("Tengo que preparar un escrito para el lunes y no he empezado"), que hizo tres preguntas en un turno y ofreció un recordatorio sin poder crearlo:
+
+- Regla 4: como máximo una pregunta u ofrecimiento por turno; si faltan varios datos, se pide solo el que desbloquea el siguiente paso. Nuevo ajuste "Preguntas por turno: 1".
+- Regla 3: el recordatorio solo se ofrece si hay una herramienta para crearlo; si no, se deja el texto listo para copiar.
+- Regla 12: la pregunta "¿Divido el resto yo o lo haces tú?" va en un turno sin otras preguntas.
+- Revisión antes de enviar: quitar las preguntas sobrantes y lo que no se puede cumplir en el entorno.
+
+### Agregado
+
+- `evals/casos-es.jsonl`: 9 casos en español para el arnés de evaluación del proyecto.
+- `tests/test_tengo_tdah.py`: valida los casos, que el zip coincida con `SKILL.md`, que haya 12 reglas y 7 excepciones, y que no haya caracteres invisibles.
+
 ## [0.3.0] — 2026-12-19
 
 ### Corregido
