@@ -1,118 +1,138 @@
-> **Fork en español: [tengo-tdah](./skills/tengo-tdah/README.md).** Este repositorio es un fork de [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) que agrega una versión en español de la skill, con cambios basados en evidencia. Todo lo demás es el proyecto original.
-
 <p align="center">
-  <img src="./logo.png" alt="i-have-adhd" width="140" />
+  <img src="./logo.png" alt="tengo-tdah" width="140" />
 </p>
 <p align="center">
-  <strong align="center">ADHD-friendly outputs. No ADHD diagnosis needed!</strong>
+  <strong align="center">Respuestas pensadas para leer con TDAH. No hace falta tener diagnóstico.</strong>
 </p>
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ayghri/i-have-adhd?style=flat" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Ar0d3x/tengo-tdah?style=flat" alt="Licencia"></a>
 </p>
 
-<p align="center">
-  <strong title="English" aria-label="English">🇬🇧</strong> ·
-  <a href=".github/readme/README.zh-CN.md" title="简体中文" aria-label="简体中文">🇨🇳</a> ·
-  <a href=".github/readme/README.es.md" title="Español" aria-label="Español">🇪🇸</a> ·
-  <a href=".github/readme/README.ar.md" title="العربية" aria-label="العربية">🇸🇦</a> ·
-  <a href=".github/readme/README.fr.md" title="Français" aria-label="Français">🇫🇷</a> ·
-  <a href=".github/readme/README.pt-BR.md" title="Português (Brasil)" aria-label="Português (Brasil)">🇧🇷</a> ·
-  <a href=".github/readme/README.ru.md" title="Русский" aria-label="Русский">🇷🇺</a> ·
-  <a href=".github/readme/README.id.md" title="Bahasa Indonesia" aria-label="Bahasa Indonesia">🇮🇩</a> ·
-  <a href=".github/readme/README.de.md" title="Deutsch" aria-label="Deutsch">🇩🇪</a> ·
-  <a href=".github/readme/README.ja.md" title="日本語" aria-label="日本語">🇯🇵</a> ·
-  <a href=".github/readme/README.fa.md" title="فارسی" aria-label="فارسی">🇮🇷</a> ·
-  <a href=".github/readme/README.tr.md" title="Türkçe" aria-label="Türkçe">🇹🇷</a> ·
-  <a href=".github/readme/README.vi.md" title="Tiếng Việt" aria-label="Tiếng Việt">🇻🇳</a> ·
-  <a href=".github/readme/README.ko.md" title="한국어" aria-label="한국어">🇰🇷</a> ·
-  <a href=".github/readme/README.th.md" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</a> ·
-  <a href=".github/readme/README.my.md" title="မြန်မာ" aria-label="မြန်မာ">🇲🇲</a>
-</p>
+# tengo-tdah
 
+Una skill para Claude que cambia la forma de sus respuestas: primero la acción, pasos numerados, sin rodeos, sin reproches y sin "¡Espero haberte ayudado!".
 
-## Install
+Es una versión en español de [i-have-adhd](https://github.com/ayghri/i-have-adhd), de Ayoub G., traducida directamente del inglés y ajustada con la literatura reciente sobre TDAH en adultos. Lo que respalda cada regla está en [EVIDENCIA.md](./skills/tengo-tdah/EVIDENCIA.md).
 
-Copy/paste into your CLI prompt:
+Ajusta la forma de comunicar. No es una intervención clínica.
 
-```text
-Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions.
-```
-
-Or 🔗 [check the installation instructions](INSTALL.md).
-
-## What it does
-
-A skill for your coding assistant that stops it from burying the answer. Action first. Steps numbered. No "Hope this helps!"
-
-[Kacper Rutkiewicz | AI Made Simple](https://youtu.be/NEl8kPWZP_Y) has made a good breakdown of an earlier version of the skill.
-## What changes
-
+## Qué cambia
 
 <table>
 <tr>
 <td width="50%">
 
-## Before
+### Antes
 
-> Great question! Let me think about this. Your auth flow has a few moving pieces: the middleware, the token verification, and the cookie handling. Looking at `src/auth.ts`, the `verifyToken` function (around lines 42-58) seems to be using an older `jsonwebtoken` API. One approach would be to update the package and rewrite that function. After making the change, you'd want to run the auth tests to confirm nothing breaks. By the way, you might also want to look at your dependency versions overall. Hope this helps! Let me know if you want to dig deeper.
+> ¡Qué buena pregunta! Entregar un informe con poco tiempo puede ser estresante, pero con organización se logra. Primero conviene entender bien qué te piden, después hacer un esquema, investigar las fuentes, redactar un borrador, revisarlo y darle formato. También podrías aprovechar para ordenar tus notas de otros proyectos. Recuerda que lo importante es empezar. ¡Mucho éxito! Si necesitas algo más, aquí estoy.
 
 </td>
-
 <td width="50%">
 
-## After
+### Después
 
-> Edit `src/auth.ts:42` to update the token validation.
+> Abre el correo con las instrucciones del informe y copia aquí lo que te piden.
 >
-> 1. Open `src/auth.ts`
-> 2. Replace `verifyToken` (lines 42–58) with the snippet below
-> 3. Run `npm test -- auth.spec.ts`
+> 1. Pega las instrucciones (2 minutos)
+> 2. Te armo un esquema de 4 secciones
+> 3. Escribes solo la sección 1
 >
-> Next: paste the first failing line if any test fails.
+> Versión mínima para el viernes: 2 a 3 horas en total.
+>
+> Siguiente: pega las instrucciones.
 
 </td>
 </tr>
 </table>
 
+## Las 12 reglas
 
-## The rules
+El texto completo está en [SKILL.md](./skills/tengo-tdah/SKILL.md), con 7 excepciones y una revisión antes de enviar.
 
-10 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
+1. Abre con la acción.
+2. Numera el trabajo de varios pasos.
+3. Termina con una sola acción concreta, ligada a un momento.
+4. Evita los desvíos.
+5. Repite en qué punto van.
+6. Tiempos en rangos, con una versión mínima.
+7. Deja a la vista lo que ya funciona.
+8. Los errores, en tono neutro.
+9. Limita lo que se ve a la vez (5 elementos al inicio).
+10. Sin introducciones, sin resúmenes, sin despedidas.
+11. Sin reproches por lo que quedó pendiente.
+12. Deja que la persona decida sus pasos en sus propias tareas.
 
-1. Lead with the next action.
-2. Number multi-step tasks.
-3. End with one concrete next step.
-4. Suppress tangents.
-5. Restate state every turn.
-6. Specific time estimates (minutes, not "a bit").
-7. Make wins visible.
-8. Matter-of-fact errors.
-9. Cap lists to 5 items.
-10. No preamble. No recap. No closers.
+Las reglas 1 a 10 vienen del proyecto original. La 11, la 12, los ajustes y la excepción para cuando la persona se nota rebasada son de este fork.
 
-## Tune it
+## Instalación
 
-Fork, edit `skills/i-have-adhd/SKILL.md`, then swap your copy in:
+### En Claude (web, escritorio y móvil)
+
+Requisito: activa **Ejecución de código y creación de archivos** en **Configuración → Capacidades**.
+
+1. Descarga [`dist/tengo-tdah.zip`](./dist/tengo-tdah.zip).
+2. Abre **Personalizar → Skills → + → Crear skill → Subir una skill** y elige el zip.
+3. Activa `tengo-tdah` en tu lista de skills.
+4. En un chat, escribe "activa tengo-tdah".
+
+### En Claude Code
 
 ```bash
-claude plugin uninstall i-have-adhd            # drop the upstream copy first:
-claude plugin marketplace remove i-have-adhd   # fork and upstream share both names
-claude plugin marketplace add <your-username>/i-have-adhd
+claude plugin marketplace add Ar0d3x/tengo-tdah
 claude plugin install i-have-adhd@i-have-adhd
 ```
 
-Restart your coding assistant, then re-invoke `/i-have-adhd`.
+El primer comando registra este repositorio como fuente de plugins. El segundo instala el plugin, que trae las dos skills: la original en inglés y `tengo-tdah`. Después escribe `/tengo-tdah` en una sesión.
 
-## Credits
+Si ya tenías instalado el proyecto original, quítalo antes, porque los dos usan el mismo nombre:
 
-Loosely based on *The Adult ADHD Tool Kit* by J. Russell Ramsay and Anthony L. Rostain. Adapted for how an LLM should respond, not how a human should organize their day.
+```bash
+claude plugin uninstall i-have-adhd
+claude plugin marketplace remove i-have-adhd
+```
 
-## Contributing
+### Siempre encendido
 
-Improvements to the skill, rules, documentation, and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for authorship disclosure, labeling, and verification requirements before opening a pull request.
+Para que las reglas se carguen solas en cada sesión de Claude Code, crea un archivo vacío como bandera:
 
-## License
+```bash
+touch ~/.claude/.tengo-tdah-always
+```
+
+Al iniciar, reanudar, limpiar o compactar una sesión, el hook busca esa bandera y carga las reglas en español. Al abrir una sesión nueva verás "MODO TDAH ACTIVO (siempre encendido)".
+
+Para volver a activarla solo cuando la pidas:
+
+```bash
+rm ~/.claude/.tengo-tdah-always
+```
+
+Los detalles (Copilot, `$CLAUDE_CONFIG_DIR`, Windows) están en el [README de la skill](./skills/tengo-tdah/README.md#siempre-encendido).
+
+## Ajústala a ti
+
+Puedes cambiar los valores en cualquier momento de la conversación:
+
+- "solo 3 puntos por lista"
+- "sin tiempos"
+- "oraciones más cortas"
+- "no me ofrezcas recordatorios"
+
+Para apagarla, escribe "modo normal".
+
+## Proyecto original
+
+Este repositorio es un fork de [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd). Ahí está [su README en inglés](https://github.com/ayghri/i-have-adhd#readme), sus [traducciones](./.github/readme/) y la [guía de instalación](INSTALL.md) para otros asistentes (Codex, Cursor, Gemini, Copilot y más). Todo eso sigue igual en este fork.
+
+## Créditos
+
+- Reglas 1 a 10 y estructura: Ayoub G. ([@ayghri](https://github.com/ayghri)), basadas de forma libre en *The Adult ADHD Tool Kit* de J. Russell Ramsay y Anthony L. Rostain.
+- Traducción, reglas nuevas y revisión de evidencia: [@Ar0d3x](https://github.com/Ar0d3x).
+
+## Contribuir
+
+Las mejoras son bienvenidas. Antes de abrir un pull request, lee [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés), que pide declarar la autoría y la verificación.
+
+## Licencia
 
 [MIT](LICENSE).
-
-Star ⭐ if it saved you one scroll past one "Great question!"
