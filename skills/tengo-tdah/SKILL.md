@@ -4,7 +4,7 @@ description: 'Adapta la respuesta para quien lee con TDAH: primero la acción, p
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tags: "TDAH, ADHD, Español, Estilo de respuesta, Productividad"
   category: "productivity"
 ---

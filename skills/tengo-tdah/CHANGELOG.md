@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.2.0] — 2026-12-19
+
+### Agregado
+
+- Modo siempre encendido en español: la bandera `.tengo-tdah-always` hace que el hook `SessionStart` cargue `skills/tengo-tdah/SKILL.md`, con un aviso en español. Si también existe `.i-have-adhd-always`, gana la de español.
+- Implementado igual en los tres hooks (`always-on.mjs`, `always-on.sh`, `always-on.ps1`), incluidas Copilot y la búsqueda en la caché de plugins.
+- 6 pruebas nuevas en `tests/test_always_on_hooks.py`.
+
+### Cambiado
+
+- `always-on.ps1` queda solo en ASCII: los acentos del aviso se generan con `[char]`, porque Windows PowerShell 5.1 lee los scripts sin BOM en la página de códigos ANSI.
+
 ## [0.1.0] — 2026-12-19
 
 Primera versión. Traducción al español, hecha desde el inglés, de `skills/i-have-adhd/SKILL.md` (i-have-adhd 0.5.0), con cambios basados en evidencia. Ver `EVIDENCIA.md`.
@@ -28,6 +40,5 @@ Primera versión. Traducción al español, hecha desde el inglés, de `skills/i-
 
 ### Pendiente
 
-- Modo "siempre encendido" en español.
 - Que "modo normal" se respete después de compactar o limpiar la conversación (el fallo existe también en i-have-adhd).
 - Casos en español para `evals/`.
