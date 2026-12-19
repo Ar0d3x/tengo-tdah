@@ -1,3 +1,5 @@
+> **Fork en español: [tengo-tdah](./skills/tengo-tdah/README.md).** Este repositorio es un fork de [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) que agrega una versión en español de la skill, con cambios basados en evidencia. Todo lo demás es el proyecto original.
+
 <p align="center">
   <img src="./logo.png" alt="i-have-adhd" width="140" />
 </p>
