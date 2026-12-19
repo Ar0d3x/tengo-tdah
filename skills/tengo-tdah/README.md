@@ -26,7 +26,30 @@ claude plugin install i-have-adhd@i-have-adhd
 
 El plugin instala las dos skills, la original en inglés y esta. Activa la versión en español escribiendo `/tengo-tdah` en una sesión.
 
-El modo "siempre encendido" del hook todavía carga la versión en inglés.
+### Siempre encendido
+
+Para que las reglas en español se carguen solas al iniciar cada sesión, crea un archivo vacío que funciona como bandera:
+
+```bash
+touch ~/.claude/.tengo-tdah-always
+```
+
+`touch` crea el archivo si no existe; no lleva contenido. Al iniciar, reanudar, limpiar o compactar una sesión, el hook `SessionStart` busca esa bandera y, si la encuentra, carga `skills/tengo-tdah/SKILL.md`. Instalar el plugin por sí solo no activa nada.
+
+Para comprobarlo, abre una sesión nueva: verás el mensaje "MODO TDAH ACTIVO (siempre encendido)" en el contexto, y la primera respuesta debería abrir con una acción.
+
+Para volver al modo a pedido:
+
+```bash
+rm ~/.claude/.tengo-tdah-always
+```
+
+Detalles:
+
+- Si existen la bandera en español y la de inglés (`.i-have-adhd-always`), gana la de español.
+- Si moviste tu carpeta de configuración con `$CLAUDE_CONFIG_DIR`, la bandera va en esa carpeta.
+- En VS Code y Copilot CLI la bandera va en `~/.copilot/.tengo-tdah-always`.
+- Funciona igual en macOS, Linux y Windows: el hook principal corre en Node y tiene respaldos en `sh` y PowerShell.
 
 ## Instalación en Claude (web, escritorio y móvil)
 
