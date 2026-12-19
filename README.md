@@ -49,18 +49,18 @@ Ajusta la forma de comunicar. No es una intervención clínica.
 
 El texto completo está en [SKILL.md](./skills/tengo-tdah/SKILL.md), con 7 excepciones y una revisión antes de enviar.
 
-1. Abre con la acción.
+1. La primera línea es una acción.
 2. Numera el trabajo de varios pasos.
-3. Termina con una sola acción concreta, ligada a un momento.
-4. Evita los desvíos.
+3. La última línea es una sola acción concreta.
+4. Sin desvíos.
 5. Repite en qué punto van.
 6. Tiempos en rangos, con una versión mínima.
 7. Deja a la vista lo que ya funciona.
 8. Los errores, en tono neutro.
 9. Limita lo que se ve a la vez (5 elementos al inicio).
-10. Sin introducciones, sin resúmenes, sin despedidas.
-11. Sin reproches por lo que quedó pendiente.
-12. Deja que la persona decida sus pasos en sus propias tareas.
+10. Sin introducciones, resúmenes ni despedidas.
+11. Sin reproches.
+12. La persona decide sus pasos en sus propias tareas.
 
 Las reglas 1 a 10 vienen del proyecto original. La 11, la 12, los ajustes y la excepción para cuando la persona se nota rebasada son de este fork.
 

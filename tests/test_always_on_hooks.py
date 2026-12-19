@@ -457,6 +457,33 @@ class AlwaysOnHookTest(unittest.TestCase):
                 self.assertIn("MODO TDAH ACTIVO", normalized)
                 self.assertIn("custom claude/.tengo-tdah-always", normalized)
 
+    def test_injected_context_stays_under_claude_code_hook_cap(self):
+        # Claude Code caps a hook's plain stdout and additionalContext at
+        # 10,000 characters. Past that it injects only a file path and a
+        # 2,000-character preview, so the rules never reach the model.
+        # Uses the real SKILL.md files and a long flag path to keep a margin.
+        cap = 10_000
+        deep_config = Path(self.temp_dir.name) / ("config dir with a long name " * 4)
+        deep_config.mkdir()
+        for flag in (".tengo-tdah-always", ".i-have-adhd-always"):
+            for existing in deep_config.iterdir():
+                existing.unlink()
+            (deep_config / flag).touch()
+            env = os.environ.copy()
+            env["CLAUDE_CONFIG_DIR"] = str(deep_config)
+            for name, command in self.runtimes():
+                with self.subTest(flag=flag, runtime=name):
+                    result = subprocess.run(
+                        [str(part) for part in command],
+                        check=False,
+                        capture_output=True,
+                        encoding="utf-8",
+                        env=env,
+                    )
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertTrue(result.stdout)
+                    self.assertLess(len(result.stdout), cap)
+
     def test_copilot_spanish_flag_emits_json_context(self):
         node = shutil.which("node")
         if not node:

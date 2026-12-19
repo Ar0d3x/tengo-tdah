@@ -2,6 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado semántico.
 
+## [0.3.0] — 2026-12-19
+
+### Corregido
+
+- En modo siempre encendido las reglas no llegaban a Claude. Claude Code limita a 10,000 caracteres lo que inyecta un hook; si se pasa, solo entrega la ruta de un archivo y una vista previa de 2,000 caracteres, y Claude no lo lee. La skill inyectaba 10,838 caracteres. Ahora inyecta unos 6,500.
+
+### Cambiado
+
+- `SKILL.md` reescrito en versión compacta (de 11,300 a 6,600 caracteres) con las mismas 12 reglas y 7 excepciones.
+- A partir de la primera prueba real:
+  - Regla 1: prohíbe también las aperturas de ánimo ("Lo sacamos juntos", "Hay tiempo").
+  - Regla 3: la última línea es la acción; ofrecimientos y avisos van antes.
+  - Regla 6: si la persona menciona una fecha límite, se da el rango total y la versión mínima.
+  - Regla 12: redactar un escrito cuenta como tarea propia; si la persona delega ("hazlo tú"), se hace sin preguntar.
+- Se quitó el ajuste "preguntar cómo llega al inicio", que estaba apagado por defecto.
+
+### Agregado
+
+- Prueba que falla si la salida del hook de cualquiera de las dos skills llega a 10,000 caracteres.
+
 ## [0.2.0] — 2026-12-19
 
 ### Agregado
