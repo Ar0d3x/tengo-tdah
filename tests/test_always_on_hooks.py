@@ -372,6 +372,116 @@ class AlwaysOnHookTest(unittest.TestCase):
 
         self.assertEqual(1, len(set(outputs.values())))
 
+    def test_spanish_flag_injects_tengo_tdah_ruleset(self):
+        skill_path = self.plugin_root / "skills" / "tengo-tdah" / "SKILL.md"
+        skill_path.write_text("---\nname: fixture\n---\nCuerpo en espa\u00f1ol.\n", encoding="utf-8")
+        (self.config_dir / ".tengo-tdah-always").touch()
+        outputs = {}
+
+        for name, command in self.runtimes():
+            with self.subTest(runtime=name):
+                result = self.run_hook(command)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual("", result.stderr)
+                normalized = self.normalize(result.stdout)
+                self.assertIn("MODO TDAH ACTIVO (siempre encendido)", normalized)
+                self.assertIn("en esta sesi\u00f3n", normalized)
+                self.assertIn("claude config/.tengo-tdah-always", normalized)
+                self.assertIn("\n\nCuerpo en espa\u00f1ol.\n", normalized)
+                self.assertNotIn("ADHD MODE ACTIVE", normalized)
+                outputs[name] = normalized
+
+        self.assertEqual(1, len(set(outputs.values())))
+
+    def test_spanish_flag_wins_when_both_flags_exist(self):
+        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".tengo-tdah-always").touch()
+
+        for name, command in self.runtimes():
+            with self.subTest(runtime=name):
+                result = self.run_hook(command)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual("", result.stderr)
+                self.assertIn("MODO TDAH ACTIVO", result.stdout)
+                self.assertNotIn("ADHD MODE ACTIVE", result.stdout)
+
+    def test_english_flag_alone_still_injects_i_have_adhd(self):
+        (self.config_dir / ".i-have-adhd-always").touch()
+
+        for name, command in self.runtimes():
+            with self.subTest(runtime=name):
+                result = self.run_hook(command)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual("", result.stderr)
+                self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
+                self.assertNotIn("MODO TDAH ACTIVO", result.stdout)
+
+    def test_spanish_flag_is_silent_when_tengo_tdah_skill_is_missing(self):
+        shutil.rmtree(self.plugin_root / "skills" / "tengo-tdah")
+        (self.config_dir / ".tengo-tdah-always").touch()
+
+        for name, command in self.runtimes():
+            with self.subTest(runtime=name):
+                result = self.run_hook(command)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual("", result.stderr)
+                self.assertEqual("", result.stdout)
+
+    def test_spanish_flag_resolves_from_plugin_cache_when_env_scrubbed(self):
+        custom_config = Path(self.temp_dir.name) / "custom claude"
+        cached_root = self._install_cached_plugin(custom_config)
+        (custom_config / ".tengo-tdah-always").touch()
+        fake_home = Path(self.temp_dir.name) / "empty home"
+        fake_home.mkdir()
+
+        env = os.environ.copy()
+        env.pop("CLAUDE_CONFIG_DIR", None)
+        env.pop("PLUGIN_ROOT", None)
+        env.pop("CLAUDE_PLUGIN_ROOT", None)
+        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env["HOME"] = str(fake_home)
+        env["USERPROFILE"] = str(fake_home)
+
+        for name, command in self._runtimes_for(cached_root):
+            with self.subTest(runtime=name):
+                result = subprocess.run(
+                    [str(part) for part in command],
+                    check=False,
+                    capture_output=True,
+                    encoding="utf-8",
+                    env=env,
+                )
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertEqual("", result.stderr)
+                normalized = self.normalize(result.stdout)
+                self.assertIn("MODO TDAH ACTIVO", normalized)
+                self.assertIn("custom claude/.tengo-tdah-always", normalized)
+
+    def test_copilot_spanish_flag_emits_json_context(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not available")
+        copilot_home = Path(self.temp_dir.name) / "copilot home"
+        copilot_home.mkdir()
+        (copilot_home / ".tengo-tdah-always").touch()
+
+        env = os.environ.copy()
+        env.pop("CLAUDE_CONFIG_DIR", None)
+        env["I_HAVE_ADHD_CLIENT"] = "copilot"
+        env["COPILOT_HOME"] = str(copilot_home)
+
+        result = subprocess.run(
+            [node, str(self.plugin_root / "hooks" / "always-on.mjs")],
+            check=False,
+            capture_output=True,
+            encoding="utf-8",
+            env=env,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("", result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertIn("MODO TDAH ACTIVO", payload["additionalContext"])
+
 
 if __name__ == "__main__":
     unittest.main()
