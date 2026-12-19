@@ -28,16 +28,16 @@ Fuerza de la evidencia:
 
 | Regla | Base | Fuerza |
 | --- | --- | --- |
-| 1. Abre con la acción | Fundamentos de ejecución y arranque [3–5] | Media |
+| 1. La primera línea es una acción | Fundamentos de ejecución y arranque [3–5] | Media |
 | 2. Numera el trabajo de varios pasos | Memoria de trabajo [1]; patrones de accesibilidad cognitiva del W3C [13] | Alta / guía |
-| 3. Acción final ligada a un momento | Intenciones de implementación: g = 0.31 en 42 estudios con niños, mayor con TDAH en algunos análisis [14]. En adultos es una extrapolación | Alta en niños |
-| 4. Evita los desvíos | La atención sostenida predice la comprensión lectora en adultos con TDAH [15] | Media |
+| 3. La última línea es una sola acción | Intenciones de implementación: g = 0.31 en 42 estudios con niños, mayor con TDAH en algunos análisis [14]. En adultos es una extrapolación | Alta en niños |
+| 4. Sin desvíos | La atención sostenida predice la comprensión lectora en adultos con TDAH [15] | Media |
 | 5. Repite en qué punto van | Memoria de trabajo y prospectiva [1, 4] | Media |
 | 6. Tiempos en rangos, con versión mínima | Déficits de estimación temporal [6, 7]; planes hechos sobre días de hiperfoco [5] | Alta / Baja |
 | 7. Lo que ya funciona, sin comparar | Pedido en co-diseño; los expertos advierten contra la comparación social [16] | Baja |
 | 8. Errores en tono neutro | Sensibilidad a la crítica [11, 12] | Baja |
 | 9. Limita lo que se ve a la vez | Plausible por memoria de trabajo; sin estudio específico | Sin evidencia directa |
-| 10. Sin introducciones ni despedidas | Reduce texto irrelevante | Sin evidencia directa |
+| 10. Sin introducciones, resúmenes ni despedidas | Reduce texto irrelevante | Sin evidencia directa |
 | 11. Sin reproches | Los sistemas que castigan tareas perdidas se perciben como dañinos [5]; sensibilidad al rechazo [11] | Baja |
 | 12. La persona decide sus pasos | "Reflexión, no automatización" [16]; preocupación por la dependencia de los LLM [17] | Baja |
 | Excepción 1: explicaciones largas | Menor recuperación de ideas centrales [18]; el andamiaje por etapas cierra la brecha de comprensión [19]; el rendimiento mejora con menos exigencia [20] | Media |
