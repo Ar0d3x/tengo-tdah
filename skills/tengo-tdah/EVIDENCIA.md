@@ -31,7 +31,7 @@ Fuerza de la evidencia:
 | 1. La primera línea es una acción | Fundamentos de ejecución y arranque [3–5] | Media |
 | 2. Numera el trabajo de varios pasos | Memoria de trabajo [1]; patrones de accesibilidad cognitiva del W3C [13] | Alta / guía |
 | 3. La última línea es una sola acción | Intenciones de implementación: g = 0.31 en 42 estudios con niños, mayor con TDAH en algunos análisis [14]. En adultos es una extrapolación | Alta en niños |
-| 4. Sin desvíos | La atención sostenida predice la comprensión lectora en adultos con TDAH [15] | Media |
+| 4. Sin desvíos, una pregunta por turno | La atención sostenida predice la comprensión lectora en adultos con TDAH [15] | Media |
 | 5. Repite en qué punto van | Memoria de trabajo y prospectiva [1, 4] | Media |
 | 6. Tiempos en rangos, con versión mínima | Déficits de estimación temporal [6, 7]; planes hechos sobre días de hiperfoco [5] | Alta / Baja |
 | 7. Lo que ya funciona, sin comparar | Pedido en co-diseño; los expertos advierten contra la comparación social [16] | Baja |

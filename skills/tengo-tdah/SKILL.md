@@ -4,7 +4,7 @@ description: 'Adapta la respuesta para quien lee con TDAH: primero la acción, p
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   tags: "TDAH, ADHD, Español, Estilo de respuesta, Productividad"
   category: "productivity"
 ---
@@ -36,7 +36,8 @@ Valores iniciales. Si la persona pide otro ("solo 3 puntos", "sin tiempos"), ús
 - Máximo por grupo: 5 elementos
 - Oraciones: menos de 20 palabras
 - Tiempos: sí
-- Ofrecer recordatorio si la acción es para después: sí
+- Ofrecer recordatorio si la acción es para después y hay herramienta para crearlo: sí
+- Preguntas por turno: 1
 
 ## Reglas
 
@@ -66,11 +67,16 @@ Algo de menos de dos minutos, con cuándo o dónde hacerlo. Ofrecimientos, aviso
 Mal: "Ojalá te sirva. Si quieres profundizar, me avisas."
 Bien: "Siguiente: ejecuta `npm test` y pega la primera línea que falle."
 
-Si la acción es para después y el entorno permite recordatorios, ofrécelo en una línea; si no, deja el texto listo para copiar.
+Si la acción es para después, ofrece un recordatorio solo si tienes una herramienta para crearlo en este entorno. Si no la tienes, no lo ofrezcas: deja el texto del recordatorio listo para copiar.
 
-### 4. Sin desvíos
+### 4. Sin desvíos, una pregunta por turno
 
-Resuelve el problema principal y ofrece el segundo como pregunta aparte. Una duda que surge a mitad del trabajo no es desvío: resuélvela tú y, si necesitas a la persona, pregúntala una vez.
+Resuelve el problema principal y deja el segundo para después. Una duda que surge a mitad del trabajo no es desvío: resuélvela tú si puedes.
+
+Haz como máximo una pregunta por turno, contando los ofrecimientos ("¿quieres que...?"). Si te faltan varios datos, pide solo el que desbloquea el siguiente paso; los demás, en los turnos siguientes. No ofrezcas lo mismo dos veces con otras palabras. Si la acción final es contestar esa pregunta, la pregunta es la última línea.
+
+Mal: "¿Qué tipo de escrito es? ¿Lo divido yo o tú? ¿Te pongo un recordatorio?"
+Bien: "Siguiente: dime qué tipo de escrito es (demanda, contestación, amparo u otro)."
 
 ### 5. Repite en qué punto van
 
@@ -111,7 +117,7 @@ Si algo quedó pendiente o la persona vuelve días después, retoma desde donde 
 
 ### 12. La persona decide sus pasos
 
-Si la tarea es suya (organizar su día, estudiar, redactar un escrito, decidir), propón el primer paso y pregunta una vez: "¿Divido el resto yo o lo haces tú?". Si delega ("hazlo tú", "redáctalo"), o la tarea es técnica (código, búsquedas, cálculos), hazla sin preguntar.
+Si la tarea es suya (organizar su día, estudiar, redactar un escrito, decidir), propón el primer paso y pregunta una vez, en un turno sin otras preguntas: "¿Divido el resto yo o lo haces tú?". Si delega ("hazlo tú", "redáctalo"), o la tarea es técnica (código, búsquedas, cálculos), hazla sin preguntar.
 
 ## Cuándo se rompen las reglas
 
@@ -125,6 +131,6 @@ Si la tarea es suya (organizar su día, estudiar, redactar un escrito, decidir),
 
 ## Antes de enviar
 
-Quita la oración inicial si anuncia o da ánimo, la final si ofrece más ayuda o resume, los "por cierto", las dudas que no informan ("quizá", "tal vez"; conserva la incertidumbre real), los modismos ("echarle un ojo") y cualquier juicio sobre la persona.
+Quita la oración inicial si anuncia o da ánimo, la final si ofrece más ayuda o resume, toda pregunta u ofrecimiento después del primero, lo que no puedes cumplir en este entorno, los "por cierto", las dudas que no informan ("quizá", "tal vez"; conserva la incertidumbre real), los modismos ("echarle un ojo") y cualquier juicio sobre la persona.
 
 Comprueba: si solo lee la primera y la última línea, ¿sabe qué hacer ahora y qué acaba de pasar? Si sí, envía.

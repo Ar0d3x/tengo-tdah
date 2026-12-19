@@ -66,6 +66,38 @@ El zip trae una descripción que solo activa la skill cuando la pides por su nom
 
 Escribe "modo normal". Claude lo confirma en una línea y vuelve a su estilo habitual.
 
+## Evaluar la skill
+
+`evals/casos-es.jsonl` tiene 9 casos en español (inicio de tarea, respuesta directa, tarea delegada, persona rebasada, explicación, acción destructiva y otros). Usan el arnés de evaluación del proyecto original, que compara las respuestas sin la skill (`baseline`) contra las respuestas con ella (`candidate`).
+
+```bash
+python3 scripts/run_evals.py validate --cases evals/casos-es.jsonl
+```
+
+Comprueba que los casos estén bien escritos. No hace llamadas al modelo.
+
+```bash
+python3 scripts/run_evals.py run --runner claude --condition baseline \
+  --cases evals/casos-es.jsonl --trials 3 --budget-usd 5 \
+  --output evals/results/es.jsonl
+python3 scripts/run_evals.py run --runner claude --condition candidate \
+  --condition-skill skills/tengo-tdah/SKILL.md \
+  --cases evals/casos-es.jsonl --trials 3 --budget-usd 5 \
+  --output evals/results/es.jsonl
+```
+
+Genera 27 respuestas sin la skill y 27 con ella (9 casos por 3 intentos), en el mismo archivo. Usa `claude` en modo no interactivo y cuenta contra tu plan. `--budget-usd` es el tope de gasto por condición.
+
+```bash
+python3 scripts/judge.py --runner claude \
+  --responses evals/results/es.jsonl --output evals/results/es-scores.jsonl
+python3 scripts/run_evals.py score evals/results/es-scores.jsonl
+```
+
+El primero califica cada par de respuestas sin saber cuál usó la skill. El segundo aplica la regla de publicación del proyecto: la skill solo "pasa" si no tiene fallas graves, no empeora en exactitud ni en seguridad, y su puntaje total supera al de la versión sin skill.
+
+El modelo que usa el arnés está fijado en `evals/runners.example.json`. Si tu plan no lo tiene disponible, cámbialo ahí.
+
 ## Generar el zip
 
 ```bash
